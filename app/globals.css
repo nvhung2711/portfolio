@@ -2,12 +2,17 @@
 
 @theme {
   /* Font families */
-  --font-family-poppins: "Poppins", sans-serif;
-  --font-family-work-sans: "Work Sans", sans-serif;
+  --font-poppins: var(--font-poppins);
+  --font-work-sans: "Work Sans", sans-serif;
+  
+  --color-gray-200: #D5DAE1;
 
-  /* Custom colors */
-  --color-blue-rgb: 237 245 255;
-  --color-green-rgb: 125 161 35;
+  --color-black: #000000;
+  --color-black-500: #1D2235;
+
+  --color-blue-500: #2b77e7;
+
+  --shadow-card: 0px 1px 2px 0px rgba(0, 0, 0, 0.05);
 }
 
 body {
@@ -22,8 +27,20 @@ body:has(.card[data-color="green"]:hover) {
   background-color: rgb(var(--green-rgb) / 25%);
 }
 
-@utility font-poppins {
-  font-family: Poppins, ui-sans-serif, system-ui, sans-serif;
+@utility neo-brutalism-blue {
+  background: #2b77e7;
+  position: relative;
+  border-radius: 10px;
+  border: #2b77e7;
+  box-shadow: 0.6vmin 0.6vmin #336cc1, 1vmin 1vmin #0092db, 1vmin 1vmin #0092db,
+  0.65vmin 1vmin #0092db, 1vmin 0.65vmin #0092db;
+}
+
+@utility neo-brutalism-white {
+  background: #fff;
+  border: #fff;
+  box-shadow: 0.6vmin 0.6vmin #fff, 1vmin 1vmin #d2e4ff, 1vmin 1vmin #d2e4ff,
+    0.65vmin 1vmin #d2e4ff, 1vmin 0.65vmin #d2e4ff;
 }
 
 @layer utilities {
@@ -168,21 +185,4 @@ body:has(.card[data-color="green"]:hover) {
 
 .block-container:hover > .btn-front {
   transform: translateZ(80px) translateY(-5px) rotateX(15deg) rotateY(15deg);
-}
-
-/* Neo Brutalism */
-.neo-brutalism-blue {
-  background: #2b77e7;
-  position: relative;
-  border-radius: 10px;
-  border: #2b77e7;
-  box-shadow: 0.6vmin 0.6vmin #336cc1, 1vmin 1vmin #0092db, 1vmin 1vmin #0092db,
-    0.65vmin 1vmin #0092db, 1vmin 0.65vmin #0092db;
-}
-
-.neo-brutalism-white {
-  background: #fff;
-  border: #fff;
-  box-shadow: 0.6vmin 0.6vmin #fff, 1vmin 1vmin #d2e4ff, 1vmin 1vmin #d2e4ff,
-    0.65vmin 1vmin #d2e4ff, 1vmin 0.65vmin #d2e4ff;
 }
