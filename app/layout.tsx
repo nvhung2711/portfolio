@@ -50,7 +50,7 @@ export const poppins = localFont({
 })
 
 export const metadata: Metadata = {
-  title: "Harry Nguyen Portfolio",
+  title: "Harry Nguyen",
   description: "Welcome to my portfolio and have a look at what I build",
 };
 
