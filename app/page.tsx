@@ -45,7 +45,7 @@ export default function Home() {
   const [islandRotation, setIslandRotation] = useState(() => adjustIslandForScreenSize()[2]);
   const [planeScale, setPlaneScale] = useState(() => adjustPlaneForScreenSize()[0]);
   const [planePosition, setPlanePosition] = useState(() => adjustPlaneForScreenSize()[1]);
-  const [currentStage, setCurrentStage] = useState(1);
+  const [currentStage, setCurrentStage] = useState<number | null>(1);
 
   useEffect(() => {
     const handleResize = () => {
