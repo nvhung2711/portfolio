@@ -11,7 +11,7 @@ const HomeInfo = ({ currentStage }: { currentStage: number }) => {
                 <span className='font-semibold mx-2 text-white'>Harry</span>
                 👋
                 <br />
-                A Software Engineer building modern web applications and AI-powered systems.
+                A Software Engineer building AI systems that B2B teams in compliance heavy industries can rely on.
             </h1>
         );
 
