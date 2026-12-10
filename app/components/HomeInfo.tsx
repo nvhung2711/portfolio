@@ -19,7 +19,7 @@ const HomeInfo = ({ currentStage }: { currentStage: number }) => {
         return (
             <div className='info-box'>
                 <p className='font-medium sm:text-xl text-center'>
-                    Learn more about my background, skills, <br /> and how I have the love about building softwares
+                    Learn more about my background, skills, <br /> and what I love about building software
                 </p>
 
                 <Link href='/about' className='neo-brutalism-white neo-btn'>

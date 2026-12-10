@@ -27,7 +27,7 @@ const Page = () => {
 
             <div className="mt-5 flex flex-col gap-3 text-slate-500">
                 <p>
-                    Software Engineer based in Sydney, specializing in building modern web apps with AI integrations.
+                    AI-native, full-stack TypeScript engineer based in Sydney. Most recently I was lead engineer on Atlas at Clear.ai, an AI platform for customs and logistics that I took from a first-week MVP to a production SaaS used by global logistics clients. I love fast-moving teams, messy domains and owning products end to end, and I use AI coding agents every day as a multiplier on how fast I can ship.
                 </p>
             </div>
 

@@ -14,7 +14,7 @@ const Page = () => {
 
             <div className="mt-5 flex flex-col gap-3 text-slate-500">
                 <p>
-                    {`While my professional experience includes an internship, most of my learning has come from building personal projects. These projects reflect how I explore new technologies, learn by doing, and continuously improve my skills. Many of them are open-source, so feel free to explore the code, share feedback, or contribute ideas. I'm always excited to learn from others.`}
+                    {`Alongside my professional work, I keep building personal projects. They're how I explore new technologies, learn by doing, and keep improving. Many of them are open source, so feel free to explore the code, share feedback, or contribute ideas.`}
                 </p>
             </div>
 
@@ -35,12 +35,14 @@ const Page = () => {
                             <p className="mt-2 text-slate-500">
                                 {project.description}
                             </p>
-                            <div className="mt-5 flex items-center gap-2 font-poppins">
-                                <Link href={project.link} target="_blank" rel="noopener noreferrer" className="font-semibold text-blue-600">
-                                    Live Link
-                                </Link>
-                                <Image src={`/assets/icons/arrow.svg`} alt="arrow" className="w-4 h-4 object-contain" width={10} height={10} />
-                            </div>
+                            {project.link && (
+                                <div className="mt-5 flex items-center gap-2 font-poppins">
+                                    <Link href={project.link} target="_blank" rel="noopener noreferrer" className="font-semibold text-blue-600">
+                                        Live Link
+                                    </Link>
+                                    <Image src={`/assets/icons/arrow.svg`} alt="arrow" className="w-4 h-4 object-contain" width={10} height={10} />
+                                </div>
+                            )}
                         </div>
                     </div>
                 ))}
