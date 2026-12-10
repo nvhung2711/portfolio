@@ -88,11 +88,11 @@ export const skills = [
 
 export const experiences = [
     {
-        title: "Software Engineer (Contract)",
+        title: "Software Engineer",
         company_name: "Clear.ai",
         icon: "/assets/images/clear_ai.svg",
         iconBg: "#2b77e7",
-        date: "August 2026 - December 2026",
+        date: "August 2026 - Present",
         points: [
             "Lead engineer on Atlas, Clear.ai's AI platform for customs tariff classification and import compliance auditing, taking it from a solo first-week MVP to a multi-tenant production SaaS on AWS in four months.",
             "Built an LLM tool-calling engine that classifies goods into Australian and New Zealand tariff codes, validating every recommendation against official government data.",
