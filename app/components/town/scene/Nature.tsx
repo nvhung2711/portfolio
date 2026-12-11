@@ -1,14 +1,12 @@
 'use client';
 
-// Trees (instanced), the plaza fountain, benches and street lamps.
+// Trees (instanced) and street lamps.
 
-import { useFrame } from '@react-three/fiber';
 import { useLayoutEffect, useMemo, useRef } from 'react';
-import { Color, Object3D, type InstancedMesh, type Mesh } from 'three';
+import { Color, Object3D, type InstancedMesh } from 'three';
 import {
     BEACH_Z,
     BUILDINGS,
-    FOUNTAIN_RADIUS,
     ISLAND,
     PATH_WIDTH,
     PLAZA,
@@ -19,6 +17,7 @@ import {
     type Vec2,
 } from '../townPlan';
 import { useTownPalette } from '../palette';
+import Stage from './Stage';
 
 // Trees ---------------------------------------------------------------------------
 
@@ -208,62 +207,6 @@ function Trees() {
 
 // Plaza ---------------------------------------------------------------------------
 
-function Fountain({ reducedMotion }: { reducedMotion: boolean }) {
-    const palette = useTownPalette();
-    const jet = useRef<Mesh>(null);
-    useFrame(({ clock }) => {
-        if (reducedMotion || !jet.current) return;
-        jet.current.scale.y = 1 + Math.sin(clock.elapsedTime * 3) * 0.08;
-    });
-    const [cx, cz] = PLAZA.center;
-    return (
-        <group position={[cx, 0, cz]}>
-            <mesh position={[0, 0.35, 0]} castShadow receiveShadow>
-                <cylinderGeometry args={[FOUNTAIN_RADIUS, FOUNTAIN_RADIUS + 0.2, 0.7, 24]} />
-                <meshStandardMaterial color={palette.stone} roughness={0.8} />
-            </mesh>
-            <mesh position={[0, 0.66, 0]}>
-                <cylinderGeometry args={[FOUNTAIN_RADIUS - 0.3, FOUNTAIN_RADIUS - 0.3, 0.06, 24]} />
-                <meshStandardMaterial color={palette.waterLight} roughness={0.2} />
-            </mesh>
-            <mesh position={[0, 1.2, 0]} castShadow>
-                <cylinderGeometry args={[0.35, 0.5, 1.4, 10]} />
-                <meshStandardMaterial color={palette.stone} />
-            </mesh>
-            <mesh position={[0, 1.95, 0]} castShadow>
-                <cylinderGeometry args={[1.1, 0.5, 0.3, 14]} />
-                <meshStandardMaterial color={palette.stone} />
-            </mesh>
-            <mesh ref={jet} position={[0, 2.5, 0]}>
-                <coneGeometry args={[0.35, 1.3, 10]} />
-                <meshStandardMaterial color={palette.foam} transparent opacity={0.75} />
-            </mesh>
-        </group>
-    );
-}
-
-function Bench({ at, yaw }: { at: Vec2; yaw: number }) {
-    const palette = useTownPalette();
-    return (
-        <group position={[at[0], 0, at[1]]} rotation={[0, yaw, 0]}>
-            <mesh position={[0, 0.55, 0]} castShadow>
-                <boxGeometry args={[2.2, 0.12, 0.6]} />
-                <meshStandardMaterial color={palette.wood} />
-            </mesh>
-            <mesh position={[0, 0.95, -0.28]} rotation={[-0.2, 0, 0]} castShadow>
-                <boxGeometry args={[2.2, 0.5, 0.1]} />
-                <meshStandardMaterial color={palette.wood} />
-            </mesh>
-            {[-0.9, 0.9].map((x) => (
-                <mesh key={x} position={[x, 0.27, 0]} castShadow>
-                    <boxGeometry args={[0.12, 0.55, 0.55]} />
-                    <meshStandardMaterial color={palette.ink} />
-                </mesh>
-            ))}
-        </group>
-    );
-}
-
 function Lamp({ at }: { at: Vec2 }) {
     const palette = useTownPalette();
     return (
@@ -284,12 +227,6 @@ function Lamp({ at }: { at: Vec2 }) {
     );
 }
 
-const BENCHES: { at: Vec2; yaw: number }[] = [-0.4, 0.4, Math.PI - 0.4, Math.PI + 0.4].map((a) => {
-    const r = PLAZA.radius - 1;
-    const at: Vec2 = [PLAZA.center[0] + Math.cos(a) * r, PLAZA.center[1] + Math.sin(a) * r];
-    return { at, yaw: -a - Math.PI / 2 };
-});
-
 const LAMPS: Vec2[] = [
     ...[Math.PI / 4, (3 * Math.PI) / 4, (5 * Math.PI) / 4, (7 * Math.PI) / 4].map((a): Vec2 => [
         PLAZA.center[0] + Math.cos(a) * (PLAZA.radius + 0.6),
@@ -306,10 +243,7 @@ export default function Nature({ reducedMotion }: { reducedMotion: boolean }) {
     return (
         <>
             <Trees />
-            <Fountain reducedMotion={reducedMotion} />
-            {BENCHES.map((b, i) => (
-                <Bench key={i} at={b.at} yaw={b.yaw} />
-            ))}
+            <Stage reducedMotion={reducedMotion} />
             {LAMPS.map((at, i) => (
                 <Lamp key={i} at={at} />
             ))}

@@ -9,7 +9,7 @@ import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 import { contactLinks } from '@/app/constants/map';
 import ThemeToggle from '../../map/ThemeToggle';
-import { SECTION_BUILDINGS, sectionById, type SectionId } from '../townPlan';
+import { BUILDINGS, buildingById, type BuildingId } from '../townPlan';
 import { closeBuilding, dismissWelcome, openBuilding, stepBuilding, useTown } from '../store';
 import { PanelBody } from './panels';
 
@@ -92,7 +92,7 @@ function SectionNav() {
     return (
         <nav aria-label="Sections" className="pointer-events-none absolute inset-x-0 bottom-3 z-30 flex justify-center px-3 sm:bottom-5">
             <ul className="pointer-events-auto flex max-w-full gap-1 overflow-x-auto rounded-2xl bg-white/90 p-1.5 shadow-lg ring-1 ring-black/5 backdrop-blur [scrollbar-width:none]">
-                {SECTION_BUILDINGS.map((b) => (
+                {BUILDINGS.map((b) => (
                     <li key={b.id} className="shrink-0">
                         <button
                             type="button"
@@ -118,7 +118,7 @@ function SectionNav() {
 function DoorPrompt() {
     const atDoor = useTown((s) => (s.open === null ? s.atDoor : null));
     if (!atDoor) return null;
-    const b = sectionById(atDoor);
+    const b = buildingById(atDoor);
     return (
         <div className="pointer-events-none absolute inset-x-0 bottom-[4.75rem] z-30 flex justify-center sm:bottom-[5.5rem]">
             <button
@@ -143,10 +143,10 @@ function Panel() {
         heading.current?.focus({ preventScroll: true });
     }, [open]);
     if (!open) return null;
-    const b = sectionById(open);
-    const index = SECTION_BUILDINGS.indexOf(b);
-    const prev = SECTION_BUILDINGS[(index - 1 + SECTION_BUILDINGS.length) % SECTION_BUILDINGS.length];
-    const next = SECTION_BUILDINGS[(index + 1) % SECTION_BUILDINGS.length];
+    const b = buildingById(open);
+    const index = BUILDINGS.indexOf(b);
+    const prev = BUILDINGS[(index - 1 + BUILDINGS.length) % BUILDINGS.length];
+    const next = BUILDINGS[(index + 1) % BUILDINGS.length];
     return (
         <aside
             key={open}
@@ -200,7 +200,7 @@ function useTownKeys() {
                 closeBuilding();
                 return;
             }
-            const building = SECTION_BUILDINGS.find((b) => b.key === e.key);
+            const building = BUILDINGS.find((b) => b.key === e.key);
             if (building) {
                 openBuilding(building.id);
                 return;
@@ -209,7 +209,7 @@ function useTownKeys() {
             const onMap = !el || el === document.body;
             if (!open && atDoor && (e.key.toLowerCase() === 'e' || (e.key === 'Enter' && onMap))) {
                 e.preventDefault();
-                openBuilding(atDoor as SectionId);
+                openBuilding(atDoor as BuildingId);
             }
         };
         window.addEventListener('keydown', onKey);

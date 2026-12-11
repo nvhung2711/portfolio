@@ -6,7 +6,7 @@
 import { useFrame, type ThreeEvent } from '@react-three/fiber';
 import { useEffect, useMemo, useRef, type ReactNode } from 'react';
 import { ExtrudeGeometry, Shape, type Group } from 'three';
-import { BUILDINGS, type Building, type BuildingId, type SectionId } from '../townPlan';
+import { BUILDINGS, type Building, type BuildingId } from '../townPlan';
 import { useTownPalette, type TownPalette } from '../palette';
 import { openBuilding, townStore, useTown } from '../store';
 
@@ -289,68 +289,6 @@ function Library({ b, palette }: { b: Building; palette: TownPalette }) {
     );
 }
 
-function Cafe({ b, palette }: { b: Building; palette: TownPalette }) {
-    const wall = '#f3d38c';
-    const trim = '#7a4b32';
-    const h = 3.6;
-    const stripes = 8;
-    return (
-        <>
-            <Box size={[b.width, h, b.depth]} at={[0, h / 2, 0]} color={wall} />
-            <FlatRoof width={b.width} depth={b.depth} y={h} color="#cfb27a" lip={trim} />
-            {/* Rooftop planters. */}
-            {[-2.6, 0, 2.6].map((x) => (
-                <group key={x} position={[x, h + 0.6, -1.8]}>
-                    <Box size={[1.4, 0.5, 0.8]} at={[0, 0, 0]} color={palette.woodDark} />
-                    <mesh position={[0, 0.55, 0]} castShadow>
-                        <icosahedronGeometry args={[0.6, 0]} />
-                        <meshStandardMaterial color={palette.leaf} flatShading />
-                    </mesh>
-                </group>
-            ))}
-            {/* Shopfront glass and door. */}
-            <Window at={[-2, 1.5, b.depth / 2 + 0.02]} w={2.6} h={1.8} frame={trim} palette={palette} />
-            <Door at={[1.9, 0, b.depth / 2 + 0.05]} color="#3e8f74" frame={trim} />
-            {/* Striped awning. */}
-            {Array.from({ length: stripes }, (_, i) => (
-                <Box
-                    key={i}
-                    size={[b.width / stripes, 0.1, 1.8]}
-                    at={[-b.width / 2 + (i + 0.5) * (b.width / stripes), 2.95, b.depth / 2 + 0.85]}
-                    rotation={[0.38, 0, 0]}
-                    color={i % 2 ? palette.white : '#3e8f74'}
-                />
-            ))}
-            <SideWindows width={b.width} depth={b.depth} rows={[1.8]} palette={palette} frame={trim} />
-            {/* Chalkboard. */}
-            <group position={[3.6, 0, b.depth / 2 + 1.5]} rotation={[0, -0.3, 0]}>
-                <Box size={[0.8, 1.1, 0.08]} at={[0, 0.65, 0.12]} rotation={[-0.2, 0, 0]} color="#2d3436" />
-                <Box size={[0.8, 1.1, 0.08]} at={[0, 0.65, -0.12]} rotation={[0.2, 0, 0]} color="#2d3436" />
-            </group>
-            {/* Outdoor tables with umbrellas. */}
-            {[-2.4, 0.4].map((x) => (
-                <group key={x} position={[x, 0, b.depth / 2 + 3.2]}>
-                    <mesh position={[0, 0.5, 0]} castShadow>
-                        <cylinderGeometry args={[0.6, 0.6, 0.08, 12]} />
-                        <meshStandardMaterial color={palette.white} />
-                    </mesh>
-                    <mesh position={[0, 1.2, 0]}>
-                        <cylinderGeometry args={[0.05, 0.05, 2.4, 6]} />
-                        <meshStandardMaterial color={trim} />
-                    </mesh>
-                    <mesh position={[0, 2.35, 0]} castShadow>
-                        <coneGeometry args={[1.3, 0.6, 8]} />
-                        <meshStandardMaterial color={x < 0 ? '#e66b5b' : '#3e8f74'} flatShading />
-                    </mesh>
-                    {[-1, 1].map((side) => (
-                        <Box key={side} size={[0.45, 0.45, 0.45]} at={[side * 0.95, 0.22, 0]} color={palette.wood} />
-                    ))}
-                </group>
-            ))}
-        </>
-    );
-}
-
 function PostOffice({ b, palette }: { b: Building; palette: TownPalette }) {
     const wall = '#dc8f63';
     const trim = '#f6ead8';
@@ -451,11 +389,9 @@ function Arcade({ b, palette, reducedMotion }: { b: Building; palette: TownPalet
 // Placement and interaction ---------------------------------------------------------
 
 function Placed({ b, children, reducedMotion }: { b: Building; children: ReactNode; reducedMotion: boolean }) {
-    // Scenery (the café) is just part of the town: no hover, nothing to open.
-    const id = b.section ? (b.id as SectionId) : null;
     const group = useRef<Group>(null);
-    const hovered = useTown((s) => id !== null && s.hovered === id);
-    const open = useTown((s) => id !== null && s.open === id);
+    const hovered = useTown((s) => s.hovered === b.id);
+    const open = useTown((s) => s.open === b.id);
     useFrame((_, delta) => {
         if (!group.current) return;
         const target = hovered || open ? 1.035 : 1;
@@ -466,19 +402,16 @@ function Placed({ b, children, reducedMotion }: { b: Building; children: ReactNo
 
     const enter = (e: ThreeEvent<PointerEvent>) => {
         e.stopPropagation();
-        if (!id) return;
-        townStore.set({ hovered: id });
+        townStore.set({ hovered: b.id });
         document.body.style.cursor = 'pointer';
     };
     const leave = () => {
-        if (!id) return;
-        if (townStore.get().hovered === id) townStore.set({ hovered: null });
+        if (townStore.get().hovered === b.id) townStore.set({ hovered: null });
         document.body.style.cursor = '';
     };
     const click = (e: ThreeEvent<MouseEvent>) => {
-        // Stop here either way, so a click on the café never walks the hero into it.
         e.stopPropagation();
-        if (id) openBuilding(id);
+        openBuilding(b.id);
     };
 
     return (
@@ -495,7 +428,6 @@ const VIEWS: Record<BuildingId, (props: { b: Building; palette: TownPalette; red
     office: Office,
     workshop: Workshop,
     library: Library,
-    cafe: Cafe,
     post: PostOffice,
     arcade: Arcade,
 };

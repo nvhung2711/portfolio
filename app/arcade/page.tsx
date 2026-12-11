@@ -3,7 +3,7 @@ import ArcadeMap from '../components/map/ArcadeMap';
 
 export const metadata: Metadata = {
     title: 'Arcade · Harry Nguyen',
-    description: 'A small, original three-lane battle map you can play: skillshots, towers and minion waves.',
+    description: 'MOBA enjoyer: a mini MOBA of my own you can play, with three lanes, skillshots, towers and minion waves.',
 };
 
 export default function Arcade() {

@@ -5,7 +5,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { experiences, projects, skills } from '@/app/constants';
 import { contactLinks, contactPitch, outsideWork, outsideWorkIntro, storyBeats } from '@/app/constants/map';
-import type { SectionId } from '../townPlan';
+import type { BuildingId } from '../townPlan';
 
 interface SkillGroup {
     name: string;
@@ -160,11 +160,11 @@ function Games() {
     return (
         <>
             <p className="text-[15px] leading-relaxed text-slate-700">
-                {games?.body} So the arcade has a little extra for fellow gamers: an original three-lane battle map with towers, minion waves and skillshots you aim at the cursor.
+                {games?.body} That&apos;s why the arcade has a little extra for fellow gamers: a mini MOBA of my own, with three lanes, towers, minion waves and skillshots you aim at the cursor.
             </p>
             <div className="mt-6 overflow-hidden rounded-2xl bg-gradient-to-br from-[#3d3168] to-[#1b1535] p-5 text-white">
                 <p className="text-xs font-bold uppercase tracking-widest text-pink-300">Now playing</p>
-                <p className="mt-1 text-lg font-bold">Three-lane battle map</p>
+                <p className="mt-1 text-lg font-bold">MOBA enjoyer</p>
                 <ul className="mt-3 grid gap-1 text-sm text-white/80">
                     <li>Right-click to move, Q W E R to cast</li>
                     <li>Last-hit minions for gold, dodge tower shots</li>
@@ -181,7 +181,7 @@ function Games() {
     );
 }
 
-export function PanelBody({ id }: { id: SectionId }) {
+export function PanelBody({ id }: { id: BuildingId }) {
     switch (id) {
         case 'home':
             return <OutsideWork />;

@@ -1,7 +1,7 @@
 // Map colour themes, both built around the site's blue (#2b77e7).
-// "dusk" is a deeper, painterly evening look; "day" is the bright toy-like look.
+// "night" is a deeper, painterly look; "day" is a soft, sunny toy-like look.
 
-export type ThemeId = 'dusk' | 'day';
+export type ThemeId = 'night' | 'day';
 
 export interface Palette {
     blue: string;
@@ -55,22 +55,22 @@ const day: Palette = {
     blueMist: '#d2e4ff',
     white: '#ffffff',
     cream: '#fbf7ee',
-    grass: '#a9db8c',
-    grassDeep: '#93cf78',
-    grassLight: '#bfe6a3',
-    clearing: '#cdeab4',
-    lane: '#f3e6bd',
-    laneEdge: '#e4d29e',
-    sand: '#f5e9bf',
-    water: '#4aa3f5',
+    grass: '#98cc7c',
+    grassDeep: '#84bf6a',
+    grassLight: '#acd892',
+    clearing: '#b9dba0',
+    lane: '#e6d6ab',
+    laneEdge: '#d4bf8a',
+    sand: '#e9d9aa',
+    water: '#3f95e4',
     waterDeep: '#2b77e7',
-    foam: '#e9f4ff',
+    foam: '#dcebfa',
     earth: '#c99b6d',
     earthDark: '#a97c52',
     leaf: '#5fb565',
     leafDark: '#3f9a55',
     trunk: '#9b6a44',
-    stone: '#c8ccd8',
+    stone: '#bcc0cc',
     stoneDark: '#a9aebd',
     tallGrass: '#6cc06a',
     wood: '#c08a57',
@@ -81,16 +81,16 @@ const day: Palette = {
     rivalLight: '#ffc2a8',
     hpHome: '#4ade80',
     hpRival: '#f0453a',
-    sky: '#eaf3ff',
+    sky: '#dde8f7',
     groundLight: '#93cf78',
     sun: '#ffffff',
-    sunIntensity: 2.4,
-    hemiIntensity: 1.5,
-    fog: '#e8f1ff',
-    backdrop: 'linear-gradient(to bottom, #cfe2ff, #e8f1ff 55%, #f7fbff)',
+    sunIntensity: 1.9,
+    hemiIntensity: 1.15,
+    fog: '#dbe6f5',
+    backdrop: 'linear-gradient(to bottom, #bcd3f2, #dbe6f5 55%, #edf2f9)',
 };
 
-const dusk: Palette = {
+const night: Palette = {
     ...day,
     blueMist: '#a9c4ee',
     cream: '#e9e0d2',
@@ -122,10 +122,10 @@ const dusk: Palette = {
     sunIntensity: 2.7,
     hemiIntensity: 1.25,
     fog: '#9fb0d9',
-    backdrop: 'linear-gradient(to bottom, #6f82c4, #a9b4dc 50%, #f0c9a8)',
+    backdrop: 'linear-gradient(to bottom, #2c3770, #56619e 55%, #8a8fc4)',
 };
 
-export const palettes: Record<ThemeId, Palette> = { dusk, day };
+export const palettes: Record<ThemeId, Palette> = { night, day };
 
 /** Card accent per project theme class in app/constants. */
 export const themeColors: Record<string, string> = {

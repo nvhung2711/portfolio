@@ -4,10 +4,10 @@
 // so they work with the keyboard and screen readers as well as the mouse.
 
 import { Html } from '@react-three/drei';
-import { SECTION_BUILDINGS, type SectionBuilding } from '../townPlan';
+import { BUILDINGS, type Building } from '../townPlan';
 import { openBuilding, townStore, useTown } from '../store';
 
-function Sign({ b }: { b: SectionBuilding }) {
+function Sign({ b }: { b: Building }) {
     const hovered = useTown((s) => s.hovered === b.id);
     const open = useTown((s) => s.open === b.id);
     const somethingOpen = useTown((s) => s.open !== null);
@@ -36,7 +36,7 @@ function Sign({ b }: { b: SectionBuilding }) {
 export default function Signs() {
     return (
         <>
-            {SECTION_BUILDINGS.map((b) => (
+            {BUILDINGS.map((b) => (
                 <Sign key={b.id} b={b} />
             ))}
         </>

@@ -2,13 +2,13 @@
 // React reads it through useTown; the scene reads the mutable `hero` object every frame.
 
 import { useSyncExternalStore } from 'react';
-import { HERO_START, SECTION_BUILDINGS, doorPoint, isWalkable, routeBetween, sectionById, type SectionId, type Vec2 } from './townPlan';
+import { HERO_START, BUILDINGS, doorPoint, isWalkable, routeBetween, buildingById, type BuildingId, type Vec2 } from './townPlan';
 
 export interface TownState {
-    open: SectionId | null;
-    hovered: SectionId | null;
+    open: BuildingId | null;
+    hovered: BuildingId | null;
     /** The building whose door the hero is standing at, for the "go in" prompt. */
-    atDoor: SectionId | null;
+    atDoor: BuildingId | null;
     welcome: boolean;
     /** Bumps whenever the hero is given a new destination, so the scene can show a marker. */
     walkId: number;
@@ -69,8 +69,8 @@ function walkRoute(to: Vec2, marker: Vec2 | null) {
 }
 
 /** Open a building's panel and send the hero to its door. */
-export function openBuilding(id: SectionId) {
-    walkRoute(doorPoint(sectionById(id)), null);
+export function openBuilding(id: BuildingId) {
+    walkRoute(doorPoint(buildingById(id)), null);
     set({ open: id, welcome: false });
 }
 
@@ -80,8 +80,8 @@ export function closeBuilding() {
 
 /** Next or previous building in nav order. */
 export function stepBuilding(direction: 1 | -1) {
-    const index = SECTION_BUILDINGS.findIndex((b) => b.id === state.open);
-    const next = SECTION_BUILDINGS[(index + direction + SECTION_BUILDINGS.length) % SECTION_BUILDINGS.length];
+    const index = BUILDINGS.findIndex((b) => b.id === state.open);
+    const next = BUILDINGS[(index + direction + BUILDINGS.length) % BUILDINGS.length];
     openBuilding(next.id);
 }
 

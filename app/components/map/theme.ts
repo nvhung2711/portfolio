@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react';
 import { palettes, type Palette, type ThemeId } from './palette';
 
 const STORAGE_KEY = 'map-theme';
-const DEFAULT_THEME: ThemeId = 'day';
+const DEFAULT_THEME: ThemeId = 'night';
 
 let current: ThemeId | null = null;
 const listeners = new Set<() => void>();
@@ -11,7 +11,8 @@ function read(): ThemeId {
     if (current) return current;
     try {
         const saved = window.localStorage.getItem(STORAGE_KEY);
-        current = saved === 'day' || saved === 'dusk' ? saved : DEFAULT_THEME;
+        // 'dusk' was the old name for night; keep visitors who chose it on the dark look.
+        current = saved === 'day' ? 'day' : saved === 'night' || saved === 'dusk' ? 'night' : DEFAULT_THEME;
     } catch {
         current = DEFAULT_THEME;
     }

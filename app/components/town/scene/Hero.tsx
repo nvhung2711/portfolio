@@ -6,7 +6,7 @@
 import { useFrame } from '@react-three/fiber';
 import { useEffect, useRef } from 'react';
 import type { Group, Mesh } from 'three';
-import { SECTION_BUILDINGS, doorPoint, isWalkable } from '../townPlan';
+import { BUILDINGS, doorPoint, isWalkable } from '../townPlan';
 import { useTownPalette } from '../palette';
 import { hero, townStore, useTown } from '../store';
 
@@ -114,7 +114,7 @@ function Character({ reducedMotion }: { reducedMotion: boolean }) {
 
         // At a door? Tell the overlay, which offers to go in.
         let atDoor = null;
-        for (const b of SECTION_BUILDINGS) {
+        for (const b of BUILDINGS) {
             const [x, z] = doorPoint(b);
             if (Math.hypot(hero.x - x, hero.z - z) < DOOR_REACH) atDoor = b.id;
         }
