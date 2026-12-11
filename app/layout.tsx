@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import NavBar from "./components/NavBar";
 
 export const poppins = localFont({
   src: [
@@ -65,7 +64,6 @@ export default function RootLayout({
         className={`${poppins.className} antialiased`}
       >
         <main className="bg-slate-300/20">
-          <NavBar />
           {children}
         </main>
       </body>
