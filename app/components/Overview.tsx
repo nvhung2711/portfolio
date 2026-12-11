@@ -148,7 +148,7 @@ export default function Overview() {
                                 <p className="mt-1 leading-relaxed text-slate-600">{beat.body}</p>
                                 {beat.id === 'games' && (
                                     <Link href="/arcade" className={`mt-3 inline-flex text-sm font-semibold text-blue-600 underline-offset-4 hover:underline ${focusRing}`}>
-                                        Play the battle map in the arcade →
+                                        Play MOBA enjoyer in the arcade →
                                     </Link>
                                 )}
                             </li>

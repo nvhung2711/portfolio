@@ -13,12 +13,12 @@ const BattleMap = dynamic(() => import('./BattleMap'), {
     loading: () => <MapLoading />,
 });
 
-/** The arcade: Harry's original three-lane battle map, a playable extra off the town square. */
+/** The arcade: "MOBA enjoyer", Harry's own mini MOBA, a playable extra off the town square. */
 const ArcadeMap = () => {
     const palette = usePalette();
     return (
         <section
-            aria-label="Arcade: a playable three-lane battle map"
+            aria-label="Arcade: MOBA enjoyer, a playable mini MOBA"
             className="relative h-svh w-full overflow-hidden transition-[background] duration-500"
             style={{ background: palette.backdrop }}
         >

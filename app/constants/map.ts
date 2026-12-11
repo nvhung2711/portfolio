@@ -37,7 +37,7 @@ export const storyBeats: StoryBeat[] = [
     {
         id: 'games',
         title: 'League and Dota, both',
-        body: 'I play both League of Legends and Dota 2, which might explain the shape of this homepage.',
+        body: "I play both League of Legends and Dota 2, so yes, I'm a MOBA enjoyer.",
         icon: 'banners',
     },
 ];

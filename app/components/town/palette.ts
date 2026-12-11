@@ -1,5 +1,5 @@
-// Town colours for the two looks: a bright harbour day and a warm dusk with lit windows.
-// Both are built round the site's blue (#2b77e7). The day/dusk choice is shared with the arcade.
+// Town colours for the two looks: a soft harbour day and a night with lit windows.
+// Both are built round the site's blue (#2b77e7). The day/night choice is shared with the arcade.
 
 import { useTheme } from '../map/theme';
 
@@ -43,27 +43,27 @@ export interface TownPalette {
 }
 
 const day: TownPalette = {
-    backdrop: 'linear-gradient(180deg, #a9d4ff 0%, #d9ecff 55%, #f3f8ff 100%)',
-    sky: '#cfe6ff',
+    backdrop: 'linear-gradient(180deg, #9cc4ec 0%, #c6dcf2 55%, #e4edf7 100%)',
+    sky: '#c2d9f2',
     groundLight: '#9fc58a',
-    hemiIntensity: 1.25,
-    sun: '#fff3dc',
-    sunIntensity: 2.4,
-    fog: '#d8ebff',
-    grass: '#8fcf6f',
-    grassDark: '#74b95a',
-    grassLight: '#b3e08f',
-    paving: '#efe3c8',
-    pavingEdge: '#d8c7a2',
-    sand: '#f4e3b2',
-    sandDark: '#e3cc8f',
+    hemiIntensity: 1.0,
+    sun: '#fff0d6',
+    sunIntensity: 1.9,
+    fog: '#cadcf0',
+    grass: '#84c068',
+    grassDark: '#6cab55',
+    grassLight: '#a2d082',
+    paving: '#e2d5b8',
+    pavingEdge: '#cbb994',
+    sand: '#e9d6a3',
+    sandDark: '#d6bd82',
     cliff: '#b99a74',
-    water: '#4aa6f2',
-    waterLight: '#8ccaff',
-    foam: '#eaf6ff',
+    water: '#3f97e0',
+    waterLight: '#7bb9ee',
+    foam: '#dceaf7',
     wood: '#b9835a',
     woodDark: '#8c5f3f',
-    stone: '#d7d5cf',
+    stone: '#cac7c0',
     trunk: '#8d6446',
     leaf: '#5daf5a',
     leafDark: '#3e8f4e',
@@ -80,8 +80,8 @@ const day: TownPalette = {
     white: '#ffffff',
 };
 
-const dusk: TownPalette = {
-    backdrop: 'linear-gradient(180deg, #343c7a 0%, #8a6fa8 50%, #f3a98a 100%)',
+const night: TownPalette = {
+    backdrop: 'linear-gradient(180deg, #1f2757 0%, #3d4a86 55%, #6c74b0 100%)',
     sky: '#9a8fd0',
     groundLight: '#4a5a6a',
     hemiIntensity: 0.95,
@@ -119,5 +119,5 @@ const dusk: TownPalette = {
 };
 
 export function useTownPalette(): TownPalette {
-    return useTheme() === 'day' ? day : dusk;
+    return useTheme() === 'day' ? day : night;
 }

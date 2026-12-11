@@ -1,23 +1,21 @@
-// The town's layout: a small harbour island with six buildings to visit and a café round a plaza.
+// The town's layout: a small harbour island with six buildings round a plaza.
 // Each building is one section of the portfolio. World units are metres-ish; y is up,
 // the camera looks from the south (+z) towards the north (-z).
 
 export type Vec2 = [number, number];
 
-export type BuildingId = 'home' | 'office' | 'workshop' | 'library' | 'cafe' | 'post' | 'arcade';
-/** Buildings that hold a portfolio section. The café is scenery. */
-export type SectionId = Exclude<BuildingId, 'cafe'>;
+export type BuildingId = 'home' | 'office' | 'workshop' | 'library' | 'post' | 'arcade';
 
 export interface Building {
     id: BuildingId;
     /** What the building is, shown on its sign. */
     name: string;
-    /** The portfolio section inside; scenery buildings have none. */
-    section?: string;
+    /** The portfolio section inside. */
+    section: string;
     /** One line for the sign's tooltip and the nav. */
-    blurb?: string;
+    blurb: string;
     /** Number key that opens it. */
-    key?: string;
+    key: string;
     position: Vec2;
     /** Yaw; the door is on the local +z face. Multiples of a quarter turn only. */
     rotation: number;
@@ -60,9 +58,10 @@ export const BUILDINGS: Building[] = [
         section: 'Projects',
         blurb: 'Things I have built',
         key: '3',
-        position: [0, -15.5],
-        rotation: 0,
-        width: 11,
+        // East of the plaza, mirroring Home on the west.
+        position: [22, -2],
+        rotation: -QUARTER,
+        width: 9.5,
         depth: 8,
         signHeight: 10,
     },
@@ -77,15 +76,6 @@ export const BUILDINGS: Building[] = [
         width: 9,
         depth: 7,
         signHeight: 10.5,
-    },
-    {
-        id: 'cafe',
-        name: 'Café',
-        position: [22, -1],
-        rotation: -QUARTER,
-        width: 8,
-        depth: 6,
-        signHeight: 7.5,
     },
     {
         id: 'post',
@@ -114,17 +104,6 @@ export const BUILDINGS: Building[] = [
 ];
 
 export const buildingById = (id: BuildingId) => BUILDINGS.find((b) => b.id === id) as Building;
-
-export interface SectionBuilding extends Building {
-    id: SectionId;
-    section: string;
-    blurb: string;
-    key: string;
-}
-
-/** The buildings you can go into, in nav order. */
-export const SECTION_BUILDINGS = BUILDINGS.filter((b): b is SectionBuilding => b.section !== undefined);
-export const sectionById = (id: SectionId) => SECTION_BUILDINGS.find((b) => b.id === id) as SectionBuilding;
 
 /** A local (x, z) offset turned by a building's yaw. */
 export function rotate([x, z]: Vec2, yaw: number): Vec2 {
@@ -157,9 +136,12 @@ export const BEACH_Z = 18.5;
 export const WATER_Y = -0.55;
 
 export const PLAZA = { center: [0, -1] as Vec2, radius: 8.5 };
-export const FOUNTAIN_RADIUS = 2.8;
-/** Walkway ring round the fountain that routes use. */
-export const RING_RADIUS = 5.4;
+/** The round concert stage in the middle of the plaza. */
+export const STAGE_RADIUS = 3.2;
+/** The audience stands round the front of the stage, out to this radius. */
+export const CROWD_RADIUS = 6.1;
+/** Walkway ring round the crowd that routes use. */
+export const RING_RADIUS = 7.2;
 
 export const WHARF = { x: 0, fromZ: 23, toZ: 40, halfWidth: 1.6 };
 export const FERRY: Vec2 = [5.8, 35];
@@ -217,7 +199,7 @@ export function isWalkable([x, z]: Vec2): boolean {
     const onWharf = Math.abs(x - WHARF.x) < WHARF.halfWidth - 0.4 && z > WHARF.fromZ - 1 && z < WHARF.toZ - 0.8;
     if (onWharf) return true;
     if (x < ISLAND.minX + 1.5 || x > ISLAND.maxX - 1.5 || z < ISLAND.minZ + 1.5 || z > ISLAND.maxZ - 1.8) return false;
-    if (Math.hypot(x - PLAZA.center[0], z - PLAZA.center[1]) < FOUNTAIN_RADIUS + 0.7) return false;
+    if (Math.hypot(x - PLAZA.center[0], z - PLAZA.center[1]) < CROWD_RADIUS + 0.7) return false;
     for (const b of BUILDINGS) {
         const [x0, z0, x1, z1] = footprint(b, 0.6);
         if (x > x0 && x < x1 && z > z0 && z < z1) return false;
@@ -229,11 +211,11 @@ const ringPoint = (angle: number): Vec2 => [PLAZA.center[0] + Math.cos(angle) * 
 const angleTo = (p: Vec2) => Math.atan2(p[1] - PLAZA.center[1], p[0] - PLAZA.center[0]);
 
 /**
- * Waypoints from `from` to `to` that go round the fountain instead of through it:
+ * Waypoints from `from` to `to` that go round the stage and its crowd instead of through them:
  * onto the ring, along it the short way, then off towards the goal.
  */
 export function routeBetween(from: Vec2, to: Vec2): Vec2[] {
-    const direct = distanceToSegment(PLAZA.center, from, to) > FOUNTAIN_RADIUS + 1.2;
+    const direct = distanceToSegment(PLAZA.center, from, to) > CROWD_RADIUS + 1.2;
     if (direct) return [to];
     let a = angleTo(from);
     const b = angleTo(to);
