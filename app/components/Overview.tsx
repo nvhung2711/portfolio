@@ -151,6 +151,11 @@ export default function Overview() {
                                         Play MOBA enjoyer in the arcade →
                                     </Link>
                                 )}
+                                {beat.id === 'mental-arithmetic' && (
+                                    <Link href="/arcade/abacus" className={`mt-3 inline-flex text-sm font-semibold text-blue-600 underline-offset-4 hover:underline ${focusRing}`}>
+                                        Try the abacus sprint in the arcade →
+                                    </Link>
+                                )}
                             </li>
                         ))}
                     </ul>
