@@ -40,6 +40,11 @@ function OutsideWork() {
                     <li key={beat.id} className="rounded-xl bg-slate-50 p-4 ring-1 ring-slate-200/70">
                         <p className="font-semibold text-slate-900">{beat.title}</p>
                         <p className="mt-1 text-sm leading-relaxed text-slate-600">{beat.body}</p>
+                        {beat.id === 'mental-arithmetic' && (
+                            <Link href="/arcade/abacus" className={`mt-2 inline-flex text-sm ${linkClass}`}>
+                                Try the abacus sprint in the arcade →
+                            </Link>
+                        )}
                     </li>
                 ))}
             </ul>
@@ -160,24 +165,43 @@ function Games() {
     return (
         <>
             <p className="text-[15px] leading-relaxed text-slate-700">
-                {games?.body} That&apos;s why the arcade has a little extra for fellow gamers: a mini MOBA of my own, with three lanes, towers, minion waves and skillshots you aim at the cursor.
+                {games?.body} That&apos;s why the arcade has two cabinets: a mini MOBA of my own, and the abacus I used to place 2nd in an international mental arithmetic competition as a kid.
             </p>
-            <div className="mt-6 overflow-hidden rounded-2xl bg-gradient-to-br from-[#3d3168] to-[#1b1535] p-5 text-white">
-                <p className="text-xs font-bold uppercase tracking-widest text-pink-300">Now playing</p>
-                <p className="mt-1 text-lg font-bold">MOBA enjoyer</p>
-                <ul className="mt-3 grid gap-1 text-sm text-white/80">
-                    <li>Right-click to move, Q W E R to cast</li>
-                    <li>Last-hit minions for gold, dodge tower shots</li>
-                    <li>Works best on a laptop or desktop</li>
-                </ul>
-                <Link
+            <div className="mt-6 grid gap-4">
+                <Cabinet
+                    title="MOBA enjoyer"
                     href="/arcade"
-                    className="mt-5 inline-flex items-center gap-2 rounded-full bg-pink-400 px-5 py-2.5 font-bold text-[#1b1535] shadow-[0_0_24px_rgb(255_95_162/0.5)] transition hover:bg-pink-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-300"
-                >
-                    Play in the arcade →
-                </Link>
+                    play="Play MOBA enjoyer"
+                    notes={['Right-click to move, Q W E R to cast', 'Last-hit minions for gold, dodge tower shots', 'Works best on a laptop or desktop']}
+                />
+                <Cabinet
+                    title="Abacus sprint"
+                    href="/arcade/abacus"
+                    play="Play Abacus sprint"
+                    notes={['Learn the UCMAS abacus in five short steps', 'Then race a 60-second sprint, with beads or in your head', 'Works with a mouse, touch or keyboard']}
+                />
             </div>
         </>
+    );
+}
+
+function Cabinet({ title, href, play, notes }: { title: string; href: string; play: string; notes: readonly string[] }) {
+    return (
+        <div className="overflow-hidden rounded-2xl bg-gradient-to-br from-[#3d3168] to-[#1b1535] p-5 text-white">
+            <p className="text-xs font-bold uppercase tracking-widest text-pink-300">Now playing</p>
+            <p className="mt-1 text-lg font-bold">{title}</p>
+            <ul className="mt-3 grid gap-1 text-sm text-white/80">
+                {notes.map((note) => (
+                    <li key={note}>{note}</li>
+                ))}
+            </ul>
+            <Link
+                href={href}
+                className="mt-5 inline-flex items-center gap-2 rounded-full bg-pink-400 px-5 py-2.5 font-bold text-[#1b1535] shadow-[0_0_24px_rgb(255_95_162/0.5)] transition hover:bg-pink-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-300"
+            >
+                {play} →
+            </Link>
+        </div>
     );
 }
 
