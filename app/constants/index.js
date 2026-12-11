@@ -90,8 +90,8 @@ export const experiences = [
     {
         title: "Software Engineer",
         company_name: "Clear.ai",
-        icon: "/assets/images/clear_ai.svg",
-        iconBg: "#2b77e7",
+        icon: "/assets/images/clear_ai_mark.png",
+        iconBg: "#ffffff",
         date: "August 2026 - Present",
         points: [
             "Lead engineer on Atlas, Clear.ai's AI platform for customs tariff classification and import compliance auditing, taking it from a solo first-week MVP to a multi-tenant production SaaS on AWS in four months.",
@@ -105,7 +105,7 @@ export const experiences = [
         title: "AI Native Engineer",
         company_name: "Career Mentor",
         icon: "/assets/images/career_mentor.svg",
-        iconBg: "#8b5cf6",
+        iconBg: "#ffffff",
         date: "March 2026 - July 2026",
         points: [
             "Developed and maintained a full-stack education platform delivering technology and engineering programs to 300+ students.",
@@ -116,8 +116,8 @@ export const experiences = [
     {
         title: "Freelance Full-Stack Developer",
         company_name: "Blue Marlin Fish & Chips",
-        icon: "/assets/images/blue_marlin.svg",
-        iconBg: "#0ea5e9",
+        icon: "/assets/images/blue_marlin.jpg",
+        iconBg: "#ffffff",
         date: "May 2026 - July 2026",
         points: [
             "Built and deployed a local fish and chips shop's first online ordering platform with Next.js, TypeScript and PostgreSQL on Vercel.",

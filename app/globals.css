@@ -15,6 +15,13 @@
   --shadow-card: 0px 1px 2px 0px rgba(0, 0, 0, 0.05);
 }
 
+/* The site is designed light-only: paint an opaque base and tell the browser, so hosts with a
+   dark default canvas (dark-mode webviews, embedded previews) don't show through. */
+html {
+  background-color: #ffffff;
+  color-scheme: light;
+}
+
 body {
   font-family: "Work Sans", sans-serif;
 }
@@ -185,4 +192,60 @@ body:has(.card[data-color="green"]:hover) {
 
 .block-container:hover > .btn-front {
   transform: translateZ(80px) translateY(-5px) rotateX(15deg) rotateY(15deg);
+}
+/* Map HUD: the clock-wipe shown on an ability button after it is used. */
+@property --hud-cooldown {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes hud-cooldown {
+  to {
+    --hud-cooldown: 360deg;
+  }
+}
+
+.hud-cooldown {
+  background: conic-gradient(transparent var(--hud-cooldown), rgb(10 14 28 / 0.62) var(--hud-cooldown));
+  animation: hud-cooldown 1.4s linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hud-cooldown {
+    display: none;
+  }
+}
+
+/* Map HUD: a skill nudges sideways when it cannot be cast yet; the screen edge flashes on a hit. */
+@keyframes hud-deny {
+  25% {
+    transform: translateX(-2px);
+  }
+  75% {
+    transform: translateX(2px);
+  }
+}
+
+@keyframes hud-hit {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Town panels: the side panel slides in from the right, the phone sheet from below. */
+@keyframes town-panel {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+
+@keyframes town-sheet {
+  from {
+    transform: translateY(40%);
+  }
 }
