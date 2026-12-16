@@ -259,7 +259,7 @@ function Round({ state, dispatch, onSubmit }: { state: State; dispatch: Dispatch
                 </div>
 
                 <form
-                    className="w-full"
+                    className="w-full min-w-0"
                     onSubmit={(event) => {
                         event.preventDefault();
                         onSubmit();
