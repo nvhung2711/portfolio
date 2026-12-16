@@ -3,7 +3,8 @@
 import { useFrame, useThree } from '@react-three/fiber';
 import { useRef } from 'react';
 import { Fog, MathUtils, PerspectiveCamera, Vector3 } from 'three';
-import { cameraLive, heroLive, mapStore, panelOpen } from '../mapStore';
+import { cameraLive, heroLive, mapStore } from '../mapStore';
+import { MAP_SIZE } from '../world';
 
 // Camera looks steeply down (~63 degrees) from the bottom of the map, like the genre's default view.
 const VIEW_DIR = new Vector3(0, 1, 0.5).normalize();
@@ -15,14 +16,10 @@ interface Insets {
     right: number;
 }
 
-/** Screen space (px) the camera keeps clear: header and nav, hint bar or HUD, and the card when open. */
-function safeInsets(width: number, height: number, cardOpen: boolean): Insets {
-    const desktop = width >= 640;
+/** Screen space (px) the camera keeps clear: the header, and the hint bar or HUD along the bottom. */
+function safeInsets(width: number): Insets {
     // From lg up the HUD's ability bar sits along the bottom.
-    const insets: Insets = { top: desktop ? 132 : 120, bottom: width >= 1024 ? 120 : 56, left: 20, right: 20 };
-    if (cardOpen && desktop && width - 440 > 320) insets.left = 440;
-    if (cardOpen && !desktop) insets.bottom = height * 0.52 + 72;
-    return insets;
+    return { top: width >= 640 ? 84 : 76, bottom: width >= 1024 ? 120 : 56, left: 20, right: 20 };
 }
 
 interface Framing {
@@ -30,6 +27,8 @@ interface Framing {
     /** Shift of the look-at point, so the frame sits centred in the safe area. */
     shiftX: number;
     shiftZ: number;
+    /** How far past the look-at point (in +z) the bottom edge of the screen reaches on the ground. */
+    bottomReach: number;
 }
 
 const NDC_CORNERS: [number, number][] = [[-1, 1], [1, 1], [1, -1], [-1, -1]];
@@ -82,7 +81,7 @@ function computeFraming(extent: number, fov: number, width: number, height: numb
 
     let lo = 2;
     let hi = 800;
-    let best: Framing = { distance: hi, shiftX: 0, shiftZ: 0 };
+    let best = { distance: hi, shiftX: 0, shiftZ: 0 };
     for (let i = 0; i < 26; i++) {
         const distance = (lo + hi) / 2;
         let shiftX = 0;
@@ -101,7 +100,10 @@ function computeFraming(extent: number, fov: number, width: number, height: numb
             lo = distance;
         }
     }
-    return best;
+    probe.position.set(0, VIEW_DIR.y * best.distance, VIEW_DIR.z * best.distance);
+    probe.lookAt(0, 0, 0);
+    probe.updateMatrixWorld();
+    return { ...best, bottomReach: groundHit(probe, 0, -1)[1] };
 }
 
 export default function CameraRig({ reducedMotion }: { reducedMotion: boolean }) {
@@ -112,19 +114,17 @@ export default function CameraRig({ reducedMotion }: { reducedMotion: boolean })
     const cache = useRef<{ key: string; framing: Framing } | null>(null);
 
     useFrame((state, delta) => {
-        const current = mapStore.get();
-        const { focus } = current;
-        // Phones show the greeting as a small card under the board, which needs no room set aside.
-        const cardOpen = size.width >= 640 ? panelOpen(current) : current.activePoiId !== null;
-        const key = `${focus.extent}|${size.width}|${size.height}|${camera.fov}|${cardOpen}`;
+        const { focus } = mapStore.get();
+        const key = `${focus.extent}|${size.width}|${size.height}|${camera.fov}`;
         if (cache.current?.key !== key) {
-            const insets = safeInsets(size.width, size.height, cardOpen);
+            const insets = safeInsets(size.width);
             cache.current = { key, framing: computeFraming(focus.extent, camera.fov, size.width, size.height, insets) };
         }
         const { framing } = cache.current;
 
         const goalX = (focus.follow ? heroLive.x : focus.target[0]) + framing.shiftX;
-        const goalZ = (focus.follow ? heroLive.z : focus.target[1]) + framing.shiftZ;
+        // Tall screens see more ground than the frame needs: never look past the board's near edge.
+        const goalZ = Math.min((focus.follow ? heroLive.z : focus.target[1]) + framing.shiftZ, MAP_SIZE / 2 - framing.bottomReach);
 
         if (!target.current || distance.current === null || reducedMotion) {
             target.current = new Vector3(goalX, 0, goalZ);

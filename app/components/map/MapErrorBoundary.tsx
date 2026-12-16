@@ -1,7 +1,8 @@
 'use client';
 
 import { Component, type ReactNode } from 'react';
-import HomeInfo from '../HomeInfo';
+import Link from 'next/link';
+import GameTitle from './GameTitle';
 
 interface Props {
     children: ReactNode;
@@ -13,7 +14,7 @@ interface State {
     failed: boolean;
 }
 
-/** If WebGL is unavailable or the scene crashes, fall back to the text version. */
+/** If WebGL is unavailable or the scene crashes, say so instead of showing a blank screen. */
 export default class MapErrorBoundary extends Component<Props, State> {
     state: State = { failed: false };
 
@@ -31,12 +32,12 @@ export default class MapErrorBoundary extends Component<Props, State> {
 
         return (
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-8 px-4 text-center">
-                <HomeInfo />
+                <GameTitle />
                 <p className="max-w-md text-slate-600">
-                    The 3D map {`couldn't`} start in this browser.{' '}
-                    <a href="/overview" className="font-semibold text-blue-500 underline">
-                        Read everything on one page.
-                    </a>
+                    The game {`couldn't`} start in this browser.{' '}
+                    <Link href="/overview" className="font-semibold text-blue-500 underline">
+                        Read about me on one page instead.
+                    </Link>
                 </p>
             </div>
         );

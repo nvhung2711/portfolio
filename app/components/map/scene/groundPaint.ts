@@ -11,7 +11,6 @@ import {
     LANE_PATHS,
     LANE_WIDTH,
     MAP_SIZE,
-    POIS,
     RIVAL_CENTER,
     RIVAL_RADIUS,
     RIVER_PATH,
@@ -139,16 +138,6 @@ function paintJungleShade(ctx: Ctx, palette: Palette, random: () => number) {
 }
 
 function paintClearings(ctx: Ctx, palette: Palette, random: () => number) {
-    const worn = mix(palette.clearing, palette.lane, 0.35);
-    for (const poi of POIS) {
-        if (poi.kind !== 'camp' && poi.kind !== 'objective') continue;
-        const [x, z] = poi.position;
-        for (let i = 0; i < 26; i++) {
-            const a = random() * Math.PI * 2;
-            const r = random() * 3.4;
-            dab(ctx, x + Math.cos(a) * r, z + Math.sin(a) * r, 1.2 + random() * 1.6, 0.9 + random(), random() * Math.PI, i % 3 ? worn : palette.clearing, 0.35);
-        }
-    }
     // Trampled dirt around both bases.
     for (const [[x, z], radius] of [[BASE_CENTER, BASE_RADIUS], [RIVAL_CENTER, RIVAL_RADIUS]] as const) {
         for (let i = 0; i < 90; i++) {

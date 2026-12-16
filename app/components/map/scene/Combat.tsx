@@ -130,7 +130,7 @@ function cast(key: SkillKey, time: number) {
 
     // Casting stops walking and any recall, like the genre.
     const s = mapStore.get();
-    if (s.heroGoal || s.recallAt !== null) mapStore.set({ heroGoal: null, goalPoiId: null, recallAt: null });
+    if (s.heroGoal || s.recallAt !== null) mapStore.set({ heroGoal: null, recallAt: null });
 
     if (key === 'Q') spawnShot('bolt', heroLive.x + dx, heroLive.z + dz, dx, dz);
     if (key === 'R') spawnShot('comet', heroLive.x + dx, heroLive.z + dz, dx, dz);
@@ -176,7 +176,7 @@ function hurtHero(damage: number, time: number) {
     if (combat.hp <= 0) {
         combat.respawnAt = time + RESPAWN_SECONDS;
         heroLive.dead = true;
-        mapStore.set({ heroGoal: null, goalPoiId: null, recallAt: null });
+        mapStore.set({ heroGoal: null, recallAt: null });
         emitCombat({ type: 'death', respawnIn: RESPAWN_SECONDS });
     }
 }
