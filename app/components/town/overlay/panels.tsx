@@ -165,7 +165,7 @@ function Games() {
     return (
         <>
             <p className="text-[15px] leading-relaxed text-slate-700">
-                {games?.body} That&apos;s why the arcade has two cabinets: a mini MOBA of my own, and the abacus I used to place 2nd in an international mental arithmetic competition as a kid.
+                {games?.body} That&apos;s why the arcade has a mini MOBA of my own and Pit Duel, a 1v1 hatchet duel in the spirit of the custom games we play between matches. The third cabinet is the abacus I used to place 2nd in an international mental arithmetic competition as a kid.
             </p>
             <div className="mt-6 grid gap-4">
                 <Cabinet
@@ -173,6 +173,12 @@ function Games() {
                     href="/arcade"
                     play="Play MOBA enjoyer"
                     notes={['Right-click to move, Q W E R to cast', 'Last-hit minions for gold, dodge tower shots', 'Works best on a laptop or desktop']}
+                />
+                <Cabinet
+                    title="Pit Duel"
+                    href="/arcade/pit-duel"
+                    play="Play Pit Duel"
+                    notes={['A 1v1 in a pit split by a line of lanterns', 'No crossing, no attacks: only thrown hatchets', 'Three bot levels, with Blink and Haste to dodge']}
                 />
                 <Cabinet
                     title="Abacus sprint"
