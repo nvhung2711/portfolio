@@ -6,41 +6,10 @@ import { MathUtils, Mesh, type Group, type Material } from 'three';
 import { MAX_HP, combat } from '../combat';
 import { RECALL_MS, finishRecall, heroLive, mapStore, useMapState } from '../mapStore';
 import { usePalette } from '../theme';
-import { POIS, isInTallGrass, poiById } from '../world';
+import { isInTallGrass } from '../world';
 import HealthBar from './HealthBar';
 
 const SPEED = 15;
-const ENTER_RADIUS = 6;
-const LEAVE_RADIUS = 9;
-
-/** Open the card of a structure the hero walks up to; close it when they walk away. */
-function updateProximity() {
-    const s = mapStore.get();
-    if (s.cardSource !== 'hero') return;
-
-    let nearest: string | null = null;
-    let best = ENTER_RADIUS;
-    for (const poi of POIS) {
-        const d = Math.hypot(poi.position[0] - heroLive.x, poi.position[1] - heroLive.z);
-        if (d < best) {
-            best = d;
-            nearest = poi.id;
-        }
-    }
-
-    // While walking to a clicked structure, keep its card rather than flicking past others.
-    const heading = s.goalPoiId;
-    if (nearest && nearest !== s.activePoiId && (!heading || heading === nearest)) {
-        mapStore.set({ activePoiId: nearest, goalPoiId: null });
-        return;
-    }
-
-    const active = poiById(s.activePoiId);
-    if (active && heading !== active.id) {
-        const d = Math.hypot(active.position[0] - heroLive.x, active.position[1] - heroLive.z);
-        if (d > LEAVE_RADIUS) mapStore.set({ activePoiId: null });
-    }
-}
 
 const heroHealth = () => combat.hp / MAX_HP;
 
@@ -66,7 +35,6 @@ export default function Hero({ reducedMotion }: { reducedMotion: boolean }) {
         if (reducedMotion && goal) {
             heroLive.x = goal[0];
             heroLive.z = goal[1];
-            updateProximity();
         }
     }, [reducedMotion, goal]);
 
@@ -137,8 +105,6 @@ export default function Hero({ reducedMotion }: { reducedMotion: boolean }) {
             material.transparent = true;
             material.opacity = alpha * (material.userData.baseOpacity ?? 1);
         });
-
-        updateProximity();
     });
 
     return (

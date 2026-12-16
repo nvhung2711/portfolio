@@ -126,14 +126,3 @@ const night: Palette = {
 };
 
 export const palettes: Record<ThemeId, Palette> = { night, day };
-
-/** Card accent per project theme class in app/constants. */
-export const themeColors: Record<string, string> = {
-    'btn-back-blue': '#2b77e7',
-    'btn-back-orange': '#f97316',
-    'btn-back-black': '#334155',
-    'btn-back-red': '#ef4444',
-    'btn-back-green': '#22c55e',
-    'btn-back-yellow': '#f5b800',
-    'btn-back-pink': '#d946ef',
-};
